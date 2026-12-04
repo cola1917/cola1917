@@ -202,6 +202,8 @@ def selected_markdown(data, editorial):
         lines.extend(['</p>', ''])
     lines.extend(['**Selected PR evidence**', ''])
     evidence_labels = {
+        'newton-physics/newton#5010': 'Implicit damping',
+        'newton-physics/newton#5027': 'USD iterations',
         'newton-physics/newton#4871': 'IK correctness',
         'newton-physics/newton#4874': 'Autodiff L-BFGS',
         'newton-physics/newton#4942': 'Cloth assembly',

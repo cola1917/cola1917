@@ -233,6 +233,33 @@
         "newton/tests/test_solver_style3d.py"
       ]
     },
+    "newton-physics/newton#5010": {
+      "reviewed_head_sha": "7b9a003b3c2a8a3f803ffda445481f06c50f7685",
+      "contribution_type": [
+        "algorithm_correctness_fix",
+        "performance_preservation"
+      ],
+      "technical_summary": "Integrated positive passive joint damping implicitly (backward Euler) for PRISMATIC, REVOLUTE, BALL and D6 DOFs in SolverSteel, replacing an explicit decay that diverged for near-singular D6 joints. Added a device-side timestep stamp so cached mass factors are invalidated across eager and CUDA-graph execution; reviewer runs showed the near-singular humanoid divergence removed at a measured 2.5-5.5% per-step cost.",
+      "evidence_files": [
+        "changelog/4991.fixed.md",
+        "newton/_src/solvers/steel/kernels.py",
+        "newton/_src/solvers/steel/solver_steel.py",
+        "newton/tests/steel/test_limits_drives.py"
+      ]
+    },
+    "newton-physics/newton#5027": {
+      "reviewed_head_sha": "0a161c5a18f2e51d2d2d2ca0385c46ff266b80f2",
+      "contribution_type": [
+        "feature_enhancement"
+      ],
+      "technical_summary": "Let SolverVBD read newton:maxSolverIterations from the USD physics scene when no explicit iteration count is supplied, with explicit constructor arguments taking precedence and scene values validated against the -1 sentinel. Added USD parsing and precedence regressions.",
+      "evidence_files": [
+        "changelog/5022.added.md",
+        "docs/solvers/vbd.rst",
+        "newton/_src/solvers/vbd/solver_vbd.py",
+        "newton/tests/test_solver_vbd.py"
+      ]
+    },
     "pypose/pypose#439": {
       "reviewed_head_sha": "87025f242d11522b0dc5322d275ebeea89d164b6",
       "contribution_type": [
@@ -333,11 +360,12 @@
     {
       "label": "Newton",
       "prs": [
+        "newton-physics/newton#5010",
         "newton-physics/newton#4871",
         "newton-physics/newton#4874",
         "newton-physics/newton#4942"
       ],
-      "summary": "Corrected IK tree/body indexing and autodiff L-BFGS residual ownership; repaired high-valence cloth matrix assembly."
+      "summary": "Integrated implicit joint damping in SolverSteel; corrected IK tree/body indexing and autodiff L-BFGS residual ownership; repaired high-valence cloth matrix assembly."
     },
     {
       "label": "MuJoCo Warp",

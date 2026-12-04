@@ -12,13 +12,13 @@ I build simulation pipelines for robot learning and manipulation, with open-sour
 ## Open Source Contributions
 
 <!-- BEGIN AUTO:SELECTED_CONTRIBUTIONS -->
-**10 merged upstream PRs** across Newton, MuJoCo Warp, PyPose, and COLMAP.
+**12 merged upstream PRs** across Newton, MuJoCo Warp, PyPose, and COLMAP.
 
 <p align="center">
 <a href="https://github.com/pulls?q=is%3Apr%20is%3Amerged%20author%3Acola1917%20repo%3Anewton-physics/newton">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-newton-dark.svg">
-  <img src="assets/contribution-newton-light.svg" alt="Newton: 6 merged upstream PRs. Corrected IK tree/body indexing and autodiff L-BFGS residual ownership; repaired high-valence cloth matrix assembly." width="390">
+  <img src="assets/contribution-newton-light.svg" alt="Newton: 8 merged upstream PRs. Integrated implicit joint damping in SolverSteel; corrected IK tree/body indexing and autodiff L-BFGS residual ownership; repaired high-valence cloth matrix assembly." width="390">
 </picture>
 </a>
 <a href="https://github.com/pulls?q=is%3Apr%20is%3Amerged%20author%3Acola1917%20repo%3Agoogle-deepmind/mujoco_warp">
@@ -46,7 +46,7 @@ I build simulation pipelines for robot learning and manipulation, with open-sour
 
 **Selected PR evidence**
 
-- **Newton:** [IK correctness #4871](https://github.com/newton-physics/newton/pull/4871) · [Autodiff L-BFGS #4874](https://github.com/newton-physics/newton/pull/4874) · [Cloth assembly #4942](https://github.com/newton-physics/newton/pull/4942)
+- **Newton:** [Implicit damping #5010](https://github.com/newton-physics/newton/pull/5010) · [IK correctness #4871](https://github.com/newton-physics/newton/pull/4871) · [Autodiff L-BFGS #4874](https://github.com/newton-physics/newton/pull/4874) · [Cloth assembly #4942](https://github.com/newton-physics/newton/pull/4942)
 - **MuJoCo Warp:** [Contact reductions #1853](https://github.com/google-deepmind/mujoco_warp/pull/1853)
 - **PyPose:** [Broadcast views #439](https://github.com/pypose/pypose/pull/439)
 - **COLMAP:** [BA controls #4892](https://github.com/colmap/colmap/pull/4892) · [Driver diagnostics #4903](https://github.com/colmap/colmap/pull/4903)

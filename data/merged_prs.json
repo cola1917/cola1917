@@ -3,12 +3,196 @@
   "username": "cola1917",
   "collection": {
     "complete": true,
-    "search_matches": 31,
-    "verified_public_prs": 27,
+    "search_matches": 33,
+    "verified_public_prs": 29,
     "non_public_matches_omitted": 0,
     "method": "REST search, paginated/partitioned; PR author, merge, public base, and files checked"
   },
   "pull_requests": [
+    {
+      "repository": "newton-physics/newton",
+      "repository_url": "https://github.com/newton-physics/newton",
+      "repository_fork": false,
+      "repository_parent": null,
+      "repository_category": "verified_upstream",
+      "title": "Integrate passive joint damping implicitly in SolverSteel",
+      "number": 5010,
+      "url": "https://github.com/newton-physics/newton/pull/5010",
+      "author": "cola1917",
+      "created_at": "2026-10-30T00:41:08Z",
+      "merged_at": "2026-11-17T05:55:07Z",
+      "head_sha": "7b9a003b3c2a8a3f803ffda445481f06c50f7685",
+      "merge_commit_sha": "2e67810a6616444213573821a72134baee5a6437",
+      "contribution_type": [
+        "algorithm_correctness_fix",
+        "performance_preservation"
+      ],
+      "technical_summary": "Integrated positive passive joint damping implicitly (backward Euler) for PRISMATIC, REVOLUTE, BALL and D6 DOFs in SolverSteel, replacing an explicit decay that diverged for near-singular D6 joints. Added a device-side timestep stamp so cached mass factors are invalidated across eager and CUDA-graph execution; reviewer runs showed the near-singular humanoid divergence removed at a measured 2.5-5.5% per-step cost.",
+      "files": [
+        {
+          "filename": "changelog/4991.fixed.md",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "sha": "557015cb1debf78897b1277c7e907d9f24850c7b",
+          "patch_sha256": "4ccfd9445fea2c113822fc24be0263ba0ccd7214fa86efd37e09f26fe55b89a5"
+        },
+        {
+          "filename": "newton/_src/solvers/steel/kernels.py",
+          "status": "modified",
+          "additions": 55,
+          "deletions": 22,
+          "sha": "263297f97d030ddc0e896a6b1c4645bfa2b198d4",
+          "patch_sha256": "50dffbfd30163ef1e34b58f4dabb80bb2e109af093f483f483318c3252d54cf5"
+        },
+        {
+          "filename": "newton/_src/solvers/steel/solver_steel.py",
+          "status": "modified",
+          "additions": 36,
+          "deletions": 29,
+          "sha": "5eb7972425690505b254dabfb023ac2821bd6ed7",
+          "patch_sha256": "e6471e6b817bd0265131dc5720b51b07ad961d9570b759ae3981e24f6bbf0c9e"
+        },
+        {
+          "filename": "newton/tests/steel/test_limits_drives.py",
+          "status": "modified",
+          "additions": 163,
+          "deletions": 2,
+          "sha": "89757fe9dde686831616bab385c1c662a6181c23",
+          "patch_sha256": "bf90a723725309ac07030bcd8f8cd5777bcb508878d8e438691923724f1b2b91"
+        }
+      ],
+      "additions": 255,
+      "deletions": 53,
+      "evidence": {
+        "verification_status": "verified",
+        "author_matches": true,
+        "merged": true,
+        "public_base_repository": true,
+        "files_complete": true,
+        "summary_review_status": "diff_and_discussion_reviewed",
+        "details_api": "https://api.github.com/repos/newton-physics/newton/pulls/5010",
+        "diff_url": "https://github.com/newton-physics/newton/pull/5010/files",
+        "discussion_urls": [
+          "https://github.com/newton-physics/newton/pull/5010#discussion_r4419385744",
+          "https://github.com/newton-physics/newton/pull/5010#discussion_r4419385748",
+          "https://github.com/newton-physics/newton/pull/5010#discussion_r4419409324",
+          "https://github.com/newton-physics/newton/pull/5010#discussion_r4419409348",
+          "https://github.com/newton-physics/newton/pull/5010#discussion_r4419715501",
+          "https://github.com/newton-physics/newton/pull/5010#discussion_r4449466092",
+          "https://github.com/newton-physics/newton/pull/5010#discussion_r4449466099",
+          "https://github.com/newton-physics/newton/pull/5010#discussion_r4451638713",
+          "https://github.com/newton-physics/newton/pull/5010#discussion_r4451638868",
+          "https://github.com/newton-physics/newton/pull/5010#discussion_r4451639102",
+          "https://github.com/newton-physics/newton/pull/5010#discussion_r4485619328",
+          "https://github.com/newton-physics/newton/pull/5010#discussion_r4485619338",
+          "https://github.com/newton-physics/newton/pull/5010#issuecomment-6512030676",
+          "https://github.com/newton-physics/newton/pull/5010#issuecomment-6512088953",
+          "https://github.com/newton-physics/newton/pull/5010#pullrequestreview-5706795887",
+          "https://github.com/newton-physics/newton/pull/5010#pullrequestreview-5706823986",
+          "https://github.com/newton-physics/newton/pull/5010#pullrequestreview-5707193844",
+          "https://github.com/newton-physics/newton/pull/5010#pullrequestreview-5722852631",
+          "https://github.com/newton-physics/newton/pull/5010#pullrequestreview-5745430080",
+          "https://github.com/newton-physics/newton/pull/5010#pullrequestreview-5748140476",
+          "https://github.com/newton-physics/newton/pull/5010#pullrequestreview-5748140648",
+          "https://github.com/newton-physics/newton/pull/5010#pullrequestreview-5748140916",
+          "https://github.com/newton-physics/newton/pull/5010#pullrequestreview-5791543834",
+          "https://github.com/newton-physics/newton/pull/5010#pullrequestreview-5807809989",
+          "https://github.com/newton-physics/newton/pull/5010#pullrequestreview-5808153478",
+          "https://github.com/newton-physics/newton/pull/5010#pullrequestreview-5932905730"
+        ],
+        "reviewed_files": [
+          "changelog/4991.fixed.md",
+          "newton/_src/solvers/steel/kernels.py",
+          "newton/_src/solvers/steel/solver_steel.py",
+          "newton/tests/steel/test_limits_drives.py"
+        ]
+      }
+    },
+    {
+      "repository": "newton-physics/newton",
+      "repository_url": "https://github.com/newton-physics/newton",
+      "repository_fork": false,
+      "repository_parent": null,
+      "repository_category": "verified_upstream",
+      "title": "Honor USD iteration settings in SolverVBD",
+      "number": 5027,
+      "url": "https://github.com/newton-physics/newton/pull/5027",
+      "author": "cola1917",
+      "created_at": "2026-10-30T23:19:01Z",
+      "merged_at": "2026-11-03T23:16:40Z",
+      "head_sha": "0a161c5a18f2e51d2d2d2ca0385c46ff266b80f2",
+      "merge_commit_sha": "b81b5b825cbfd19f49f9e76c0580236235e6a4a3",
+      "contribution_type": [
+        "feature_enhancement"
+      ],
+      "technical_summary": "Let SolverVBD read newton:maxSolverIterations from the USD physics scene when no explicit iteration count is supplied, with explicit constructor arguments taking precedence and scene values validated against the -1 sentinel. Added USD parsing and precedence regressions.",
+      "files": [
+        {
+          "filename": "changelog/5022.added.md",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "sha": "8030167764d55329d8bcc40f5c64e789997b12ed",
+          "patch_sha256": "1ca160bfbc78307f6cd4971b6e012f79a1b091ef5c939072f9027b41bf503ab5"
+        },
+        {
+          "filename": "docs/solvers/vbd.rst",
+          "status": "modified",
+          "additions": 20,
+          "deletions": 8,
+          "sha": "553965a7042a4788f18bcc4e35e15d4aaf700853",
+          "patch_sha256": "ad8a429d75b725c1e55a646414b126f3f95853f882d98c2938f56da78dbd4b7c"
+        },
+        {
+          "filename": "newton/_src/solvers/vbd/solver_vbd.py",
+          "status": "modified",
+          "additions": 28,
+          "deletions": 2,
+          "sha": "b754c9e7ba26d28b60069b8109e2c0557e971b70",
+          "patch_sha256": "f5a5cf70d167b0faef85830161859dc23b210018a486eebdaa819a56ad6e2ca2"
+        },
+        {
+          "filename": "newton/tests/test_solver_vbd.py",
+          "status": "modified",
+          "additions": 24,
+          "deletions": 2,
+          "sha": "206a62ff1bec3846eaa5741203a64cb73497d71f",
+          "patch_sha256": "c042f43c7d07827ad2d8c7d6f0b171551eeb4fb42c99d5d6d58470985bf9a4e4"
+        }
+      ],
+      "additions": 73,
+      "deletions": 12,
+      "evidence": {
+        "verification_status": "verified",
+        "author_matches": true,
+        "merged": true,
+        "public_base_repository": true,
+        "files_complete": true,
+        "summary_review_status": "diff_and_discussion_reviewed",
+        "details_api": "https://api.github.com/repos/newton-physics/newton/pulls/5027",
+        "diff_url": "https://github.com/newton-physics/newton/pull/5027/files",
+        "discussion_urls": [
+          "https://github.com/newton-physics/newton/pull/5027#discussion_r4429300449",
+          "https://github.com/newton-physics/newton/pull/5027#discussion_r4429300463",
+          "https://github.com/newton-physics/newton/pull/5027#discussion_r4429327226",
+          "https://github.com/newton-physics/newton/pull/5027#issuecomment-6535572107",
+          "https://github.com/newton-physics/newton/pull/5027#issuecomment-6535572940",
+          "https://github.com/newton-physics/newton/pull/5027#issuecomment-6535603551",
+          "https://github.com/newton-physics/newton/pull/5027#issuecomment-6577597195",
+          "https://github.com/newton-physics/newton/pull/5027#pullrequestreview-5719724637",
+          "https://github.com/newton-physics/newton/pull/5027#pullrequestreview-5719760224",
+          "https://github.com/newton-physics/newton/pull/5027#pullrequestreview-5739411987",
+          "https://github.com/newton-physics/newton/pull/5027#pullrequestreview-5742222729"
+        ],
+        "reviewed_files": [
+          "changelog/5022.added.md",
+          "docs/solvers/vbd.rst",
+          "newton/_src/solvers/vbd/solver_vbd.py",
+          "newton/tests/test_solver_vbd.py"
+        ]
+      }
+    },
     {
       "repository": "ForgeAI-Robotics/fq-assets",
       "repository_url": "https://github.com/ForgeAI-Robotics/fq-assets",

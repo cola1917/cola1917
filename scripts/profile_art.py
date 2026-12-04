@@ -19,7 +19,7 @@ DESIGNS = {
 }
 PALETTES = DESIGNS[ACTIVE_DESIGN]
 CARDS = {
-    'Newton': ('newton', ['IK, autodiff and cloth assembly', 'Articulation trees and solver correctness'], None),
+    'Newton': ('newton', ['Implicit damping, IK and autodiff', 'Articulation trees and solver correctness'], None),
     'MuJoCo Warp': ('mujoco-warp', ['Signed contact-sensor reductions', 'Correctness with GPU performance preserved'], None),
     'PyPose': ('pypose', ['Lie-group input broadcasting', 'Expanded views and GPU memory efficiency'], None),
     'COLMAP': ('colmap', ['Bundle-adjustment solver controls', 'C++ / CLI / Python and CUDA diagnostics'], None),
