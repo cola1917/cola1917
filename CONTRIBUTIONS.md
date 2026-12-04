@@ -5,11 +5,31 @@ This ledger separates verified public upstream contributions from personal repos
 Technical summaries describe the merged diff and public discussion. Reported upstream test or benchmark results are evidence in the linked PRs, not experiments independently rerun for this profile.
 
 <!-- BEGIN AUTO:MERGED_PRS -->
-Author: **cola1917** · **27 verified public merged PRs**.
+Author: **cola1917** · **29 verified public merged PRs**.
 
-Search scope: all visible merged-PR matches (31); 4 public matches excluded after verification. Non-public repository content is never exported. Dates below are UTC.
+Search scope: all visible merged-PR matches (33); 4 public matches excluded after verification. Non-public repository content is never exported. Dates below are UTC.
 
 ## Verified Upstream — Robotics & 3D
+
+### newton-physics/newton [#5010](https://github.com/newton-physics/newton/pull/5010) — Integrate passive joint damping implicitly in SolverSteel
+
+- **Repository:** [newton-physics/newton](https://github.com/newton-physics/newton)
+- **Merged date:** 2026-11-17T05:55:07Z
+- **Contribution type:** algorithm_correctness_fix, performance_preservation
+- **Technical summary:** Integrated positive passive joint damping implicitly (backward Euler) for PRISMATIC, REVOLUTE, BALL and D6 DOFs in SolverSteel, replacing an explicit decay that diverged for near-singular D6 joints. Added a device-side timestep stamp so cached mass factors are invalidated across eager and CUDA-graph execution; reviewer runs showed the near-singular humanoid divergence removed at a measured 2.5-5.5% per-step cost.
+- **Evidence / verification:** author `cola1917`; non-null `merged_at`; public base; 4 changed files verified. Summary: diff_and_discussion_reviewed. [Merged diff](https://github.com/newton-physics/newton/pull/5010/files) · [API](https://api.github.com/repos/newton-physics/newton/pulls/5010).
+
+Key files: `changelog/4991.fixed.md`, `newton/_src/solvers/steel/kernels.py`, `newton/_src/solvers/steel/solver_steel.py`, `newton/tests/steel/test_limits_drives.py`.
+
+### newton-physics/newton [#5027](https://github.com/newton-physics/newton/pull/5027) — Honor USD iteration settings in SolverVBD
+
+- **Repository:** [newton-physics/newton](https://github.com/newton-physics/newton)
+- **Merged date:** 2026-11-03T23:16:40Z
+- **Contribution type:** feature_enhancement
+- **Technical summary:** Let SolverVBD read newton:maxSolverIterations from the USD physics scene when no explicit iteration count is supplied, with explicit constructor arguments taking precedence and scene values validated against the -1 sentinel. Added USD parsing and precedence regressions.
+- **Evidence / verification:** author `cola1917`; non-null `merged_at`; public base; 4 changed files verified. Summary: diff_and_discussion_reviewed. [Merged diff](https://github.com/newton-physics/newton/pull/5027/files) · [API](https://api.github.com/repos/newton-physics/newton/pulls/5027).
+
+Key files: `changelog/5022.added.md`, `docs/solvers/vbd.rst`, `newton/_src/solvers/vbd/solver_vbd.py`, `newton/tests/test_solver_vbd.py`.
 
 ### newton-physics/newton [#4905](https://github.com/newton-physics/newton/pull/4905) — Reject non-finite contact materials at finalization
 
