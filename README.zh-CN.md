@@ -7,7 +7,7 @@
 
 [English](README.md) · **简体中文**
 
-我为**自动驾驶**与**具身智能**构建仿真、重建和评测流水线，把真实世界数据变成可复现的闭环基准。
+把真实世界数据变成可复现的闭环基准，让问题发现、复现与回归验证成为一条可重复的工程流程。
 
 [网站](https://cola1917.github.io/) · [GitHub](https://github.com/cola1917) · [贡献账本](CONTRIBUTIONS.md)
 

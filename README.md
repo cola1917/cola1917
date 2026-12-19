@@ -7,7 +7,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-I build simulation, reconstruction, and evaluation pipelines for **autonomous driving** and **embodied AI**, turning real-world data into reproducible closed-loop benchmarks.
+Turning real-world data into reproducible closed-loop benchmarks, with problem discovery, reproduction, and regression as one repeatable engineering process.
 
 [Site](https://cola1917.github.io/) · [GitHub](https://github.com/cola1917) · [Contribution Ledger](CONTRIBUTIONS.md)
 
