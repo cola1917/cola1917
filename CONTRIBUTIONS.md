@@ -5,11 +5,35 @@ This ledger separates verified public upstream contributions from personal repos
 Technical summaries describe the merged diff and public discussion. Reported upstream test or benchmark results are evidence in the linked PRs, not experiments independently rerun for this profile.
 
 <!-- BEGIN AUTO:MERGED_PRS -->
-Author: **cola1917** · **29 verified public merged PRs**.
+Author: **cola1917** · **33 verified public merged PRs**.
 
-Search scope: all visible merged-PR matches (33); 4 public matches excluded after verification. Non-public repository content is never exported. Dates below are UTC.
+Search scope: all visible merged-PR matches (37); 4 public matches excluded after verification. Non-public repository content is never exported. Dates below are UTC.
 
 ## Verified Upstream — Robotics & 3D
+
+### newton-physics/newton [#5076](https://github.com/newton-physics/newton/pull/5076) — Add regression coverage for rounded box ray hits
+
+- **Repository:** [newton-physics/newton](https://github.com/newton-physics/newton)
+- **Merged date:** 2026-12-16T18:27:41Z
+- **Contribution type:** unclassified
+- **Technical summary:** Merged change across 2 files (+106/−0); technical summary pending diff review.
+- **Evidence / verification:** author `cola1917`; non-null `merged_at`; public base; 2 changed files verified. Summary: pending_editorial_review. [Merged diff](https://github.com/newton-physics/newton/pull/5076/files) · [API](https://api.github.com/repos/newton-physics/newton/pulls/5076).
+
+### newton-physics/newton [#5009](https://github.com/newton-physics/newton/pull/5009) — Preserve multi-turn REVOLUTE state in SolverSemiImplicit
+
+- **Repository:** [newton-physics/newton](https://github.com/newton-physics/newton)
+- **Merged date:** 2026-12-09T23:19:36Z
+- **Contribution type:** unclassified
+- **Technical summary:** Merged change across 8 files (+531/−30); technical summary pending diff review.
+- **Evidence / verification:** author `cola1917`; non-null `merged_at`; public base; 8 changed files verified. Summary: pending_editorial_review. [Merged diff](https://github.com/newton-physics/newton/pull/5009/files) · [API](https://api.github.com/repos/newton-physics/newton/pulls/5009).
+
+### newton-physics/newton [#4860](https://github.com/newton-physics/newton/pull/4860) — Fix deterministic Featherstone mimic inertia reduction
+
+- **Repository:** [newton-physics/newton](https://github.com/newton-physics/newton)
+- **Merged date:** 2026-12-04T16:53:12Z
+- **Contribution type:** unclassified
+- **Technical summary:** Merged change across 5 files (+309/−80); technical summary pending diff review.
+- **Evidence / verification:** author `cola1917`; non-null `merged_at`; public base; 5 changed files verified. Summary: pending_editorial_review. [Merged diff](https://github.com/newton-physics/newton/pull/4860/files) · [API](https://api.github.com/repos/newton-physics/newton/pulls/4860).
 
 ### newton-physics/newton [#5010](https://github.com/newton-physics/newton/pull/5010) — Integrate passive joint damping implicitly in SolverSteel
 
@@ -144,6 +168,14 @@ Key files: `newton/_src/sim/ik/ik_lbfgs_optimizer.py`, `newton/tests/test_ik_lbf
 Key files: `newton/tests/test_import_mjcf.py`.
 
 ## Personal Repositories
+
+### cola1917/cola1917 [#1](https://github.com/cola1917/cola1917/pull/1) — Refresh profile: add Newton \#5010/\#5027 and feature implicit damping
+
+- **Repository:** [cola1917/cola1917](https://github.com/cola1917/cola1917)
+- **Merged date:** 2026-12-04T15:34:44Z
+- **Contribution type:** unclassified
+- **Technical summary:** Merged change across 8 files (+251/−17); technical summary pending diff review.
+- **Evidence / verification:** author `cola1917`; non-null `merged_at`; public base; 8 changed files verified. Summary: pending_editorial_review. [Merged diff](https://github.com/cola1917/cola1917/pull/1/files) · [API](https://api.github.com/repos/cola1917/cola1917/pulls/1).
 
 ### cola1917/ad-eval-suite [#11](https://github.com/cola1917/ad-eval-suite/pull/11) — refactor\(final\): unify CLI, module boundaries, config split and README
 

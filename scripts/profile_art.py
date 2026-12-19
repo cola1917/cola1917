@@ -105,8 +105,8 @@ def banner(theme, mobile=False, design=ACTIVE_DESIGN):
     w, h = ((600, 232) if mobile else (1000, 212))
     if design == 'research':
         body = [text(12, 80, 'Jiangtao Wang', 54 if mobile else 68, p['ink'], extra=' font-family="Georgia, Times New Roman, serif"'),
-                text(14, 128, 'Robotics simulation & learning', 26, p['ink'], 500),
-                text(14, 175, 'Physical AI / Sim2Real', 21, p['accent'])]
+                text(14, 128, 'I build simulation & data pipelines', 26, p['ink'], 500),
+                text(14, 175, 'Autonomous driving / Embodied AI', 21, p['accent'])]
         if mobile:
             body.append(text(14, 215, 'Python / C++   ·   MuJoCo / Newton / Warp', 22, p['muted']))
         else:
@@ -131,7 +131,7 @@ def banner(theme, mobile=False, design=ACTIVE_DESIGN):
                      text(14, 172, 'reproducible tests.', 22, p['muted'])]
         else:
             body.append(text(14, 136, 'Algorithm correctness, GPU efficiency, reproducible tests.', 18, p['muted']))
-    return svg(w, h, 'Jiangtao Wang — Robotics Simulation, Physical AI, Sim2Real',
+    return svg(w, h, 'Jiangtao Wang — I build simulation & data pipelines for autonomous driving and embodied AI',
                'Personal identity. Technical linework is schematic, not experimental imagery.', body)
 
 

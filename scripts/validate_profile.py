@@ -47,7 +47,7 @@ class ProfileHTML(HTMLParser):
 def validate_assets(readme, expected):
     parser = ProfileHTML()
     parser.feed(readme)
-    require(len(parser.images) == 8, 'Expected banner, four contribution cards, and three project schematics')
+    require(len(parser.images) == 1, 'Expected the profile banner only')
     require('Jiangtao Wang' in parser.images[0]['alt'], 'Banner identity missing')
     for reference in parser.references:
         require(reference in expected, f'Unknown or stale visual resource: {reference}')
@@ -120,13 +120,26 @@ def main():
     for name, value in output.items():
         require((ROOT / name).read_bytes() == value.encode(), f'Stale generated file: {name}')
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
-    require('alt="Jiangtao Wang — Robotics Simulation | Physical AI | Sim2Real"' in readme, 'Missing profile banner')
+    require('alt="Jiangtao Wang — I build simulation & data pipelines | Autonomous driving / Embodied AI"' in readme,
+            'Missing profile banner')
     sections = re.findall(r'^## (.+)$', readme, re.M)
     require(sections == ['Open Source Contributions', 'Selected Engineering Projects', 'Technical Stack', 'Links'], 'Section order')
     require('self-reported' in readme and 'not been independently verified' in readme, 'Missing project qualification')
     asset_references = validate_assets(readme, output)
     for value in ('4.41×', '34.4% → 73.4%', '86.7%', '60%', '1,000', 'Lambert + GGX'):
         require(value in readme, f'Owner-provided project detail missing: {value}')
+    # Chinese edition: same banner, same evidence block, same numbers, localized section order.
+    require('[简体中文](README.zh-CN.md)' in readme, 'Missing Chinese README link')
+    zh_path = ROOT / 'README.zh-CN.md'
+    require(zh_path.is_file(), 'Missing README.zh-CN.md')
+    zh = zh_path.read_text(encoding='utf-8')
+    require('[English](README.md)' in zh, 'Missing English README link')
+    validate_assets(zh, output)
+    zh_sections = re.findall(r'^## (.+)$', zh, re.M)
+    require(zh_sections == ['开源贡献', '精选工程项目', '技术栈', '链接'], 'Chinese section order')
+    require('自述' in zh and '未经独立核验' in zh, 'Missing Chinese project qualification')
+    for value in ('4.41×', '34.4% → 73.4%', '86.7%', '60%', '1,000', 'Lambert + GGX'):
+        require(value in zh, f'Chinese project detail missing: {value}')
     # Scan repository sources only. Do not read .git, ignored local evidence, or external private files.
     sources = [p for p in ROOT.rglob('*') if p.is_file() and
                not any(part in {'.git', '.local', '__pycache__'} for part in p.relative_to(ROOT).parts)]
@@ -139,7 +152,7 @@ def main():
         for pattern in secret_patterns:
             require(not re.search(pattern, text), f'Possible credential/internal address in {source.relative_to(ROOT)}')
     links = set()
-    for name in ('README.md', 'CONTRIBUTIONS.md', 'MAINTENANCE.md'):
+    for name in ('README.md', 'README.zh-CN.md', 'CONTRIBUTIONS.md', 'MAINTENANCE.md'):
         text = (ROOT / name).read_text(encoding='utf-8')
         html = ProfileHTML()
         html.feed(text)

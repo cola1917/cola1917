@@ -17,9 +17,8 @@ import re
 import subprocess
 import sys
 import tempfile
-from urllib.parse import quote
 
-from profile_art import CARDS, build_assets, eligible_groups, picture
+from profile_art import build_assets, eligible_groups
 
 ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM = {
@@ -185,40 +184,51 @@ def md(text):
     return re.sub(r'([\\`*_{}\[\]()<>|#!])', r'\\\1', ' '.join(text.split()))
 
 
+# Evidence labels read as "what changed", not as internal shorthand.
+EVIDENCE_LABELS = {
+    'newton-physics/newton#5010': 'SolverSteel damping',
+    'newton-physics/newton#5027': 'USD iterations',
+    'newton-physics/newton#4871': 'IK tree indexing',
+    'newton-physics/newton#4874': 'Autodiff L-BFGS',
+    'newton-physics/newton#4942': 'Cloth matrix assembly',
+    'google-deepmind/mujoco_warp#1853': 'Contact reductions',
+    'pypose/pypose#439': 'Lie-group broadcasting',
+    'colmap/colmap#4892': 'BA thresholds',
+    'colmap/colmap#4903': 'CUDA diagnostics',
+}
+
+
+def evidence_rows(groups):
+    rows = []
+    for group, records, _ in groups:
+        links = ' · '.join(f'[{EVIDENCE_LABELS.get(p["repository"] + "#" + str(p["number"]), "PR")} '
+                           f'#{p["number"]}]({p["url"]})' for p in records)
+        rows.append(f'- **{group["label"]}:** {links}')
+    return rows
+
+
 def selected_markdown(data, editorial):
     groups = eligible_groups(data, editorial)
     count = sum(p['repository_category'] == 'verified_upstream' for p in data['pull_requests'])
-    lines = [f'**{count} merged upstream PRs** across Newton, MuJoCo Warp, PyPose, and COLMAP.', '']
-    for start in range(0, len(groups), 2):
-        lines.append('<p align="center">')
-        for group, records, repo_count in groups[start:start+2]:
-            query = quote(f'is:pr is:merged author:{data["username"]} repo:{records[0]["repository"]}')
-            slug = CARDS[group['label']][0]
-            lines += [f'<a href="https://github.com/pulls?q={query}">',
-                      picture(f'contribution-{slug}',
-                              f'{group["label"]}: {repo_count} merged upstream PR' +
-                              ('s' if repo_count != 1 else '') + f'. {group["summary"]}', width='390'),
-                      '</a>']
-        lines.extend(['</p>', ''])
-    lines.extend(['**Selected PR evidence**', ''])
-    evidence_labels = {
-        'newton-physics/newton#5010': 'Implicit damping',
-        'newton-physics/newton#5027': 'USD iterations',
-        'newton-physics/newton#4871': 'IK correctness',
-        'newton-physics/newton#4874': 'Autodiff L-BFGS',
-        'newton-physics/newton#4942': 'Cloth assembly',
-        'google-deepmind/mujoco_warp#1853': 'Contact reductions',
-        'pypose/pypose#439': 'Broadcast views',
-        'colmap/colmap#4892': 'BA controls',
-        'colmap/colmap#4903': 'Driver diagnostics',
-    }
-    for group, records, _ in groups:
-        links = ' · '.join(f'[{evidence_labels.get(p["repository"]+"#"+str(p["number"]), "PR")} '
-                           f'#{p["number"]}]({p["url"]})' for p in records)
-        lines.append(f'- **{group["label"]}:** {links}')
+    lines = [f'**{count} merged upstream PRs** across Newton, MuJoCo Warp, PyPose, and COLMAP.', '',
+             '**Selected PR evidence**', '']
+    lines += evidence_rows(groups)
     lines.extend(['', f'[View All Merged PRs](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3A{data["username"]}) · '
                   '[Verified contribution ledger](CONTRIBUTIONS.md)', '',
                   '*Upstream merges only above; personal repositories and fork merges are listed separately in the ledger.*'])
+    return '\n'.join(lines)
+
+
+def selected_markdown_zh(data, editorial):
+    # Technical evidence labels stay in English; only the connective text is localized.
+    groups = eligible_groups(data, editorial)
+    count = sum(p['repository_category'] == 'verified_upstream' for p in data['pull_requests'])
+    lines = [f'**{count} 个已合并的上游 PR**，来自 Newton、MuJoCo Warp、PyPose 与 COLMAP。', '',
+             '**精选 PR 证据**', '']
+    lines += evidence_rows(groups)
+    lines.extend(['', f'[查看全部已合并 PR](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3A{data["username"]}) · '
+                  '[已核验贡献账本](CONTRIBUTIONS.md)', '',
+                  '*以上仅列上游合并；个人仓库与 fork 合并在账本中单独列出。*'])
     return '\n'.join(lines)
 
 
@@ -280,6 +290,12 @@ def generate(root, data, editorial):
         'CONTRIBUTIONS.md': replace_region(ledger, 'MERGED_PRS', ledger_markdown(data)),
         'data/merged_prs.json': dumps(data),
     }
+    # The Chinese README is optional; when present, its evidence block is generated too.
+    zh_path = root / 'README.zh-CN.md'
+    if zh_path.exists():
+        zh = zh_path.read_bytes().decode('utf-8')
+        output['README.zh-CN.md'] = replace_region(zh, 'SELECTED_CONTRIBUTIONS',
+                                                    selected_markdown_zh(data, editorial))
     # Cards and counts are part of the same deterministic generation/check pass.
     output.update(build_assets(data, editorial))
     return output
