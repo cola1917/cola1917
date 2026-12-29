@@ -127,14 +127,32 @@ class SyncTests(unittest.TestCase):
             self.assertEqual((root / 'README.md').read_bytes(), b'manual')
             self.assertFalse(json.loads((root / '.local/sync_partial.json').read_text())['complete'])
 
-    def test_generate_checks_both_markers_before_writing(self):
+    def test_generate_checks_ledger_marker_before_writing(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / 'README.md').write_text('manual', encoding='utf-8')
             (root / 'CONTRIBUTIONS.md').write_text('manual ledger', encoding='utf-8')
             with self.assertRaises(sync.SyncError):
-                sync.generate(root, {'pull_requests': [], 'username': 'cola1917'}, {'selected': []})
+                sync.generate(root, {'pull_requests': [], 'excluded': [], 'username': 'cola1917',
+                                     'collection': {'search_matches': 0}})
             self.assertEqual((root / 'README.md').read_text(), 'manual')
+            self.assertEqual((root / 'CONTRIBUTIONS.md').read_text(), 'manual ledger')
+
+    def test_generate_leaves_both_readmes_untouched(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            en = '# Hand-written profile\n'
+            zh = '# 手写名片\n'
+            (root / 'README.md').write_text(en, encoding='utf-8')
+            (root / 'README.zh-CN.md').write_text(zh, encoding='utf-8')
+            (root / 'CONTRIBUTIONS.md').write_text(
+                'head\n<!-- BEGIN AUTO:MERGED_PRS -->\nold\n<!-- END AUTO:MERGED_PRS -->\n', encoding='utf-8')
+            data = {'username': 'cola1917', 'pull_requests': [], 'excluded': [],
+                    'collection': {'search_matches': 0}}
+            output = sync.generate(root, data)
+            self.assertEqual(set(output), {'CONTRIBUTIONS.md', 'data/merged_prs.json'})
+            self.assertEqual((root / 'README.md').read_text(encoding='utf-8'), en)
+            self.assertEqual((root / 'README.zh-CN.md').read_text(encoding='utf-8'), zh)
 
     def test_rate_failure_saves_partial_without_replacing_complete_files(self):
         with tempfile.TemporaryDirectory() as tmp:

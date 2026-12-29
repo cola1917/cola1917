@@ -18,8 +18,6 @@ import subprocess
 import sys
 import tempfile
 
-from profile_art import build_assets, eligible_groups
-
 ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM = {
     'newton-physics/newton': 'Newton',
@@ -184,54 +182,6 @@ def md(text):
     return re.sub(r'([\\`*_{}\[\]()<>|#!])', r'\\\1', ' '.join(text.split()))
 
 
-# Evidence labels read as "what changed", not as internal shorthand.
-EVIDENCE_LABELS = {
-    'newton-physics/newton#5010': 'SolverSteel damping',
-    'newton-physics/newton#5027': 'USD iterations',
-    'newton-physics/newton#4871': 'IK tree indexing',
-    'newton-physics/newton#4874': 'Autodiff L-BFGS',
-    'newton-physics/newton#4942': 'Cloth matrix assembly',
-    'google-deepmind/mujoco_warp#1853': 'Contact reductions',
-    'pypose/pypose#439': 'Lie-group broadcasting',
-    'colmap/colmap#4892': 'BA thresholds',
-    'colmap/colmap#4903': 'CUDA diagnostics',
-}
-
-
-def evidence_rows(groups):
-    rows = []
-    for group, records, _ in groups:
-        links = ' · '.join(f'[{EVIDENCE_LABELS.get(p["repository"] + "#" + str(p["number"]), "PR")} '
-                           f'#{p["number"]}]({p["url"]})' for p in records)
-        rows.append(f'- **{group["label"]}:** {links}')
-    return rows
-
-
-def selected_markdown(data, editorial):
-    groups = eligible_groups(data, editorial)
-    count = sum(p['repository_category'] == 'verified_upstream' for p in data['pull_requests'])
-    lines = [f'**{count} merged upstream PRs** across Newton, MuJoCo Warp, PyPose, and COLMAP.', '',
-             '**Selected PR evidence**', '']
-    lines += evidence_rows(groups)
-    lines.extend(['', f'[View All Merged PRs](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3A{data["username"]}) · '
-                  '[Verified contribution ledger](CONTRIBUTIONS.md)', '',
-                  '*Upstream merges only above; personal repositories and fork merges are listed separately in the ledger.*'])
-    return '\n'.join(lines)
-
-
-def selected_markdown_zh(data, editorial):
-    # Technical evidence labels stay in English; only the connective text is localized.
-    groups = eligible_groups(data, editorial)
-    count = sum(p['repository_category'] == 'verified_upstream' for p in data['pull_requests'])
-    lines = [f'**{count} 个已合并的上游 PR**，来自 Newton、MuJoCo Warp、PyPose 与 COLMAP。', '',
-             '**精选 PR 证据**', '']
-    lines += evidence_rows(groups)
-    lines.extend(['', f'[查看全部已合并 PR](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3A{data["username"]}) · '
-                  '[已核验贡献账本](CONTRIBUTIONS.md)', '',
-                  '*以上仅列上游合并；个人仓库与 fork 合并在账本中单独列出。*'])
-    return '\n'.join(lines)
-
-
 def ledger_markdown(data):
     lines = [f'Author: **{data["username"]}** · **{len(data["pull_requests"])} verified public merged PRs**.', '',
              f'Search scope: all visible merged-PR matches ({data["collection"]["search_matches"]}); '
@@ -281,24 +231,13 @@ def write_changed(path, content):
     return True
 
 
-def generate(root, data, editorial):
-    # Validate both documents before writing anything. Preserve all bytes outside markers.
-    readme = (root / 'README.md').read_bytes().decode('utf-8')
+def generate(root, data):
+    # The profile READMEs are hand-written; only the ledger and snapshot are generated.
     ledger = (root / 'CONTRIBUTIONS.md').read_bytes().decode('utf-8')
-    output = {
-        'README.md': replace_region(readme, 'SELECTED_CONTRIBUTIONS', selected_markdown(data, editorial)),
+    return {
         'CONTRIBUTIONS.md': replace_region(ledger, 'MERGED_PRS', ledger_markdown(data)),
         'data/merged_prs.json': dumps(data),
     }
-    # The Chinese README is optional; when present, its evidence block is generated too.
-    zh_path = root / 'README.zh-CN.md'
-    if zh_path.exists():
-        zh = zh_path.read_bytes().decode('utf-8')
-        output['README.zh-CN.md'] = replace_region(zh, 'SELECTED_CONTRIBUTIONS',
-                                                    selected_markdown_zh(data, editorial))
-    # Cards and counts are part of the same deterministic generation/check pass.
-    output.update(build_assets(data, editorial))
-    return output
 
 
 def main():
@@ -359,7 +298,7 @@ def main():
                                    'verified_public_prs': len(verified), 'non_public_matches_omitted': private_count,
                                    'method': 'REST search, paginated/partitioned; PR author, merge, public base, and files checked'},
                     'pull_requests': verified, 'excluded': excluded}
-        output = generate(ROOT, data, editorial)
+        output = generate(ROOT, data)
         changed = [name for name, value in output.items()
                    if not (ROOT / name).exists() or (ROOT / name).read_bytes() != value.encode('utf-8')]
         if args.check:
